@@ -106,9 +106,10 @@ not replace it. Chat carries the takeaway, link and the agreement question.
 
 Ask about unresolved requirements or material tradeoffs; otherwise ask once for agreement to the
 complete approach. Agreement must be explicit: silence, a preselected option or the original
-execute request does not count. Once agreed, record the before, after and architecture in the task
-plan and proceed; reuse that agreement on resume and reopen only for a material change. A request
-to skip the quiz waives only this checkpoint.
+execute request does not count, but a go-ahead reply to it ("ok", "go", "do that") does. Don't
+repeat that implementation is paused while waiting. Once agreed, record the before, after and architecture
+in the task plan and proceed; reuse that agreement on resume and reopen only for a material change.
+A request to skip the quiz waives only this checkpoint.
 
 ## Working agreement and handoffs
 
@@ -144,20 +145,23 @@ Applies to every execute command, including reviews, status answers and testing 
 - Own authorized execution through acceptance under **Bounded assessment and closeout** in
   `reference/sanity-check.md`: failures, stale evidence and review findings are work to resolve.
   A progress update, finished review or milestone does not end that ownership. Before yielding, name one of: completion, an evidence-backed no-progress stop, the exact user
-  decision needed, or the external prerequisite blocking all remaining work. Continue independent
-  work when only one criterion is blocked. Read-only commands complete on their verdict.
-- After a verified fix, ask once what was learned that the code and tests won't explain. Capture
-  only a non-obvious, durable, material lesson whose loss risks a repeated mistake or substantial
-  rediscovery; most tasks yield none and none is required. Prefer an existing regression test or
-  runbook update over prose. Otherwise write a short lesson where the repository already keeps
-  such knowledge (fallback `docs/lessons/<topic>.md`): constraint, evidence, failed approach when
-  relevant, working approach, and a retirement condition when applicable. Update the canonical
-  record instead of adding a duplicate, and write it with the change before final evidence binds.
-  Project knowledge stays with the project inside the task's existing change and authorization;
-  private machine/environment coordinates stay in local runbooks, and credentials and
-  patient/customer data stay out of both. This adds no per-ticket document, agent, or
-  approval/acceptance gate. Read-only commands may name a candidate lesson in their answer but
-  never write one.
+  decision needed, or the external prerequisite blocking all remaining work. Something you can
+  start, retry or fix in scope (a local service, a PR, a CI wait) is not a blocker until tried.
+  A user question about an in-scope next step ("should we put up the PR?") means do it, except
+  sensitive actions under **Scope and authorization** (tracker writes, merge/deploy, spend,
+  production data, outreach), which need an explicit yes. Never end on "want me to…?" for in-scope
+  work. Continue independent work when only one criterion is blocked. Read-only commands complete
+  on their verdict.
+- When the user corrects one instance, restate the general rule in one line and apply it to every
+  instance in scope before rebuilding, re-recording or re-verifying.
+- After a verified fix, ask yourself (not the user) what was learned that code and tests won't
+  explain. Capture only a non-obvious, durable, material lesson whose loss risks a repeated mistake
+  or rediscovery; most tasks yield none. Prefer a regression test or runbook update; otherwise
+  update the repo's canonical lessons location (fallback `docs/lessons/<topic>.md`) with
+  constraint, evidence, failed and working approach, and retirement condition, written with the
+  change before final evidence binds. Project knowledge stays in the project within existing
+  authorization; machine coordinates stay in local runbooks; credentials and patient/customer data
+  stay out of both. No new document, agent or gate. Read-only commands may only name a candidate.
 - When reporting applied changes, name where (local worktree, isolated data branch, staging or
   production) rather than saying only "applied".
 
@@ -178,19 +182,15 @@ Applies to every execute command, including reviews, status answers and testing 
   documented project branch rather than assuming `master`, `main` or a release name. Verify remotes
   before network writes. If release timing changes the strategy and is unstated, ask whether this
   targets the normal next release or something faster.
-- Derive runtime and package manager from repo instructions, manifests, lockfiles and pinned
-  versions, and reuse existing install/dev/test/lint/CI commands rather than installing a runner
-  to fit this toolkit. Resolve documentation locations
-  from the repository. Reuse instructions already in context; after compaction or changed guidance,
-  reload only what is missing and keep its source pointer in the task record. Authorization,
-  authentication and live task state are never cached.
-- Before planning, retrieve durable lessons relevant to the affected area from where the
-  repository keeps them (regression tests, runbooks, project docs and agent guidance, any lessons
-  location such as `docs/lessons/`) and from local runbooks for machine/environment facts. A
-  lesson is a lead, not a fact: validate it against the current tree before relying on it. Fix
-  or retire a stale canonical record under the closeout rule in **Working agreement and
-  handoffs**, within authorized execution only; retrieval itself is read-only and grants no
-  write authority.
+- Derive runtime, package manager, commands and doc locations from repo instructions, manifests,
+  lockfiles and pinned versions; never install a runner to fit this toolkit. Reuse instructions
+  already in context; after compaction or changed guidance, reload only what is missing and keep
+  its source pointer in the task record. Never cache authorization, auth or live task state.
+- Before planning, retrieve relevant durable lessons from where the repo keeps them (regression
+  tests, runbooks, docs, agent guidance, `docs/lessons/`) and machine facts from local runbooks.
+  A lesson is a lead: validate it against the current tree. Fix or retire a stale record under the
+  closeout rule in **Working agreement and handoffs**, only within authorized execution; retrieval
+  grants no write authority.
 - Missing context: exhaust repo/tool evidence, then ask one focused question. Report unavailable
   credentials or services without guessing values or exposing secrets.
 
@@ -220,7 +220,9 @@ acceptance case, look for evidence:
 Before proposing live/paid verification limits or admitting the first case:
 
 - Use the smallest complete set of required cases and existing API/UI/database observations.
-  Name the remaining checks and a stop condition in the plan.
+  Name the remaining checks and a stop condition in the plan. Cover each criterion with one
+  representative sample first; scale only when a criterion requires volume. Estimate any check
+  over ~15 minutes up front and report progress as observed counts, not ETAs.
 - Nondeterministic journeys need the three-run batch under **Three independent runs for
   nondeterministic acceptance** in `reference/sanity-check.md`; one good output is not acceptance.
 - Check whole-path resource bounds, including retries and already-admitted async work. Separate
@@ -259,8 +261,8 @@ passes before and after.
 
 **Bounded assessment and closeout** and **PR readiness versus rollout completion** in
 `reference/sanity-check.md` are the canonical policy for baselines, locked oracles, evidence reuse,
-blockers, repairs and stage. Required verification and current-head reviews block publication
-and readiness. Project runbooks own helper syntax, not copies of this policy.
+blockers, repairs and stage. Required verification and current-head reviews block readiness; a
+draft PR may publish with named FAIL/BLOCKED criteria (below). Runbooks own helper syntax, not policy.
 
 Bind final evidence to a settled state: finish code, generated output, formatting and mutating
 hooks first, then commit (when authorized) or explicitly bind the uncommitted state without
@@ -270,11 +272,13 @@ and required checks are never skipped to avoid recapture.
 
 Before creating a draft PR, list every acceptance criterion from the ticket and later decisions and
 personally exercise each feasible one on the running surface where it is observable, including
-named negative, scope and persistence cases. For stateful work, follow the same record through
-edit, visible result, save, reload and reopen. Record the result and environment per criterion.
-Tests, builds, demos, code reading and reviewer approvals support this pass; they do not replace it.
-If a criterion fails or cannot be exercised, fix it or report the exact blocker and keep the work
-local.
+named negative, scope and persistence cases. Required cases are sourced criteria and named cases;
+derived edge cases follow **Evidence before edge-case escalation**. For stateful work, follow the
+same record through edit, visible result, save, reload and reopen. Record the result and environment
+per criterion. Tests, builds, demos, code reading and reviewer approvals support this pass; they do
+not replace it. A criterion still failing or unexercisable after an in-scope fix attempt does not
+block the draft PR: publish it within existing publication authorization, with that criterion
+marked FAIL/BLOCKED in the testing guide and PR body.
 
 If a criterion stays unmet and the next credible remedy exceeds authorized architecture, scope,
 spend or a stated constraint, pause that remedy and report a feasibility blocker: criterion and
@@ -329,30 +333,23 @@ after initial PR publication and every subsequent push. Do not stop at "pushed",
 or reviewer approval, and do not wait for the user to request monitoring. Send the immediate
 testing handoff as usual, then continue the work.
 
-- Record the published head SHA and discover its applicable CI workflows and required checks from
-  repository configuration and fresh host metadata. Wait for applicable CI to finish, including
-  queued/in-progress checks; no checks reported yet is not proof of success.
-  Allow for registration delays: wait at the normal monitoring interval and recheck fresh
-  head/run metadata before diagnosing missing checks. A short registration delay is not a blocker.
-- Use the host's blocking watcher or supported completion notifications at a reasonable interval,
-  not a busy loop. Reuse **GitHub CI waiting** in `reference/tool-recipes.md`. Work on independent
-  authorized tasks while CI runs, then consume its result before the completion handoff.
-- Inspect failed jobs and logs. Fix and verify in-scope causes within existing authorization,
-  push, and wait again for the new head. Do not blindly rerun failures, weaken checks or bypass
-  required CI. Report unrelated/infrastructure failures with evidence; they do not authorize
-  broader repairs or make required checks pass.
-- Re-read the PR head and checks after the wait and immediately before readiness/completion.
-  A changed head invalidates the old CI binding. Required checks must pass; cancelled, missing,
-  skipped or neutral results satisfy a requirement only when the repository's rules allow them.
-  Record non-required failures separately rather than calling all CI green.
-- Ordinary pending CI is ongoing work, not a handoff blocker. A watcher/tool timeout does not
-  mean CI timed out: retrieve fresh head/run state and resume watching, using a supported
-  background wait or completion notification when needed. Reattach to a still-running watcher
-  rather than starting duplicates. Do not rerun CI jobs merely to resume observation.
-- Report a blocker only when access, required manual action, repeated infrastructure failure
-  or a persistent inability to observe CI prevents further progress after those recovery steps.
-  Include the exact head, check/run links, observed states and recovery attempts. Never treat
-  a timeout as success or leave a required check pending while claiming readiness.
+- Record the published head SHA; discover applicable workflows and required checks from repo
+  configuration and fresh host metadata. Wait until they finish; no checks yet is not success, and
+  a short registration delay is not a blocker (recheck at the normal interval).
+- Wait with the host's blocking watcher or completion notifications (**GitHub CI waiting** in
+  `reference/tool-recipes.md`), never a busy loop; reattach rather than duplicate. A watcher
+  timeout is not a CI timeout: re-read state and resume without rerunning jobs. Do independent
+  authorized work meanwhile, and consume the result before the completion handoff.
+- On failure, inspect jobs and logs, fix and verify in-scope causes within existing authorization,
+  push and wait on the new head. Never blindly rerun, weaken or bypass required CI. Report
+  unrelated/infrastructure failures with evidence; they authorize no broader repair and don't make
+  required checks pass.
+- Re-read head and checks immediately before readiness/completion; a changed head invalidates the
+  binding. Required checks must pass (cancelled/missing/skipped/neutral only where repo rules allow);
+  report non-required failures separately rather than calling all CI green.
+- Report a blocker only when access, manual action, repeated infrastructure failure or inability
+  to observe CI persists after these recovery steps, with head, run links, states and attempts.
+  Never treat a timeout as success or claim readiness with a required check pending.
 
 This is a publication gate, not another acceptance/review round or deployment watcher. It does
 not reset Cursor's two-round cap, authorize merging/deployment or start monitoring for read-only

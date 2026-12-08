@@ -212,7 +212,7 @@ sanity checks changed behavior against sourced requirements; CI is a separate ga
   request, a sourced requirement or a repository instruction mandates it; name that source and why
   targeted evidence can't satisfy it. A CI job's existence alone is not such a mandate.
 - Report CI status and known unrelated, pre-existing or flaky failures separately from the verdict,
-  without rerunning them to confirm. Required CI gates still apply to publication and merge.
+  without rerunning them to confirm. Required CI gates still apply to readiness and merge.
 - A demonstrated regression in the changed path, or missing required behavioral evidence, blocks
   sanity even when a fragile suite found it. Call a failure flaky only with evidence.
 
