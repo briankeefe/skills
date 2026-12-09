@@ -48,15 +48,15 @@ The existing local Brew handoff and single agreement checkpoint remain unchanged
 Before settling an execute plan, consult Fable through T3 when available, then try vanilla
 Claude Code with its own authentication and an explicit Fable model. If neither can provide
 Fable, plan with the normal model and record the availability limits. This read-only advice
-doesn't replace approach agreement, acceptance verification or required Cursor reviews.
+doesn't replace approach agreement, acceptance verification or required PR reviews.
 
 The optional feature-video workflow in `execute` requires a separately installed `playwright-demo-kit` checkout with its recording-lock wrapper; it is not bundled here. `ponytail`, when installed separately, supplements the review workflow's minimum-complexity guidance.
 
 `execute` applies a shared [thermo-nuclear quality standard](skills/execute/reference/code-quality.md)
 during planning, implementation, full-change pre-publication review, PR review and sanity checks.
 It prioritizes structural simplification, canonical ownership, explicit contracts and cohesive
-files over cosmetic cleanup or extra abstractions. These local passes never replace the post-PR
-`/check` cycle, either required Cursor approval, or the separate two-round Cursor review cap.
+files over cosmetic cleanup or extra abstractions. These local passes never replace the
+repository's post-PR review gate or consume its review budget.
 
 Sanity checks verify sourced requirements and changed behavior, reusing applicable evidence and
 running only missing targeted checks. Broad backend/frontend suites and other CI sweeps are not
@@ -89,18 +89,19 @@ After approach agreement, execution owns in-scope repairs through acceptance wit
 replaces the default two-repair acceptance cap with evidence-backed progress/no-progress stops.
 Independent reviewers remain read-only; their findings return to an already-active execution
 owner, not a new permission gate. A standalone assessment doesn't resume historical implementation.
-Real access/product/spend boundaries, explicit owner limits and Cursor's review cap still apply.
+Real access/product/spend boundaries, explicit owner limits and PR review budgets still apply.
 
 Execute waits for current-head CI after initial PR publication and every revision push without
 another request. It inspects failures, repairs authorized in-scope causes and waits again after
 fixes; required checks must pass before readiness. Immediate testing handoffs still happen while
-CI runs. Read-only commands, deployment monitoring and Cursor's two-round cap remain unchanged.
+CI runs. Read-only commands and deployment monitoring are unchanged.
 
-After shepherding, execute automatically marks the PR ready for review as soon as the
-[review-loop gate](skills/execute/reference/review-loop.md#approval-gate) passes and verifies the
-draft flag is false, without another confirmation. An explicit keep-draft instruction overrides
-that transition; missing approvals, acceptance evidence or required CI still block readiness.
-This is an agent workflow instruction, not a GitHub automation or permission to merge.
+[`execute shepherd-pr [PR_URL] [--review-budget N]`](skills/execute/reference/review-loop.md)
+waits for reviews, verifies and publishes authorized fixes, and requests another review until
+the gate passes or the budget runs out. For [KoalaCode](skills/execute/reference/review-loop.md#koalacode-review-budget),
+the default is three attempts including the automatic Joey; use Koala only when required.
+Some review runs require marking the PR reviewable first; that isn't approval or merge
+permission. An explicit keep-draft instruction still wins. Cursor's two-round cap is unchanged.
 
 Regression prevention keeps the original failing action and independent expected result intact;
 changing a prompt, fixture, assertion or readiness wait needs a sourced reason, not a green result.

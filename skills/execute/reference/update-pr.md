@@ -63,7 +63,7 @@ Make only approved fixes in the confirmed worktree, following existing patterns.
 Before publishing the revision, run **Review the complete change before publication** in
 `skill://execute/reference/code-quality.md` against the whole in-scope PR, not only the feedback
 patch. Fix or substantiate blocking structural findings, record dispositions, and recheck affected
-acceptance criteria after restructuring. This never substitutes for the post-push Cursor reviews.
+acceptance criteria after restructuring. This never substitutes for the repository's post-push review gate.
 
 Draft a short reply for every triaged item, including declined items. Explain observable changes or answer directly, link exact code/tests where useful, and distinguish completed verification from assumptions. Do not mark threads resolved merely because a reply was drafted.
 
@@ -98,10 +98,10 @@ checks in the linked guide. Do this before continuing the review loop; user test
 replace the revision acceptance gate.
 
 After a code push, follow **Wait for CI after publication** in `skill://execute` even when no
-review cycle applies or Cursor's cap is reached. The immediate handoff is not completion.
+review cycle applies or its budget is exhausted. The immediate handoff is not completion.
 
-If the PR remains a draft and the repository supports `/check`, continue with
-`skill://execute/reference/review-loop.md` within its separate Cursor cap. At that cap or an
-evidence-backed blocker/no-progress stop, or when no review cycle applies, report the PR URL,
-fixes actually published, replies actually posted, exact verification and remaining items.
+After an authorized revision, resume the applicable `skill://execute/reference/review-loop.md`
+route (Cursor for drafts; KoalaCode for drafts or reviewable PRs). Preserve the recorded review
+budget on resume. At exhaustion, an evidence-backed stop, or when no review cycle applies,
+report the PR URL, fixes actually published, replies actually posted, verification and remaining items.
 Keep posted review requests, running checks and completed reviews distinct.

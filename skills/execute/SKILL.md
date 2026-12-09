@@ -25,7 +25,7 @@ does not post a review.
 | `execute pr review [PR_URL]` | `reference/pr-review.md` | Review with Conventional Comments |
 | `execute pr review [PR_URL] --sanity` | `reference/pr-review.md` | Review plus the canonical requirements sanity assessment |
 | `execute update-pr [PR_URL]` | `reference/update-pr.md` | Address actionable reviewer feedback |
-| `execute shepherd-pr [PR_URL]` | `reference/review-loop.md` | Run Cursor review/fix cycles, then mark the PR ready |
+| `execute shepherd-pr [PR_URL] [--review-budget N]` | `reference/review-loop.md` | Wait, fix and re-review through the repository's review gate |
 | `execute actionable pr [scope]` | `reference/actionable-pr.md` | Find PRs with unaddressed feedback |
 | `execute e2e test [flow]` | `reference/e2e-test.md` | Exercise a flow and generate a test |
 | `execute sanity check` | `reference/sanity-check.md` | Check completed work against requirements |
@@ -87,7 +87,7 @@ the simplest complete approach, material risks and missing decisions, and limit 
 no edits, setup, tests, services, data changes, tracker writes, publication or delegation. Its
 advice is input: check claims against evidence, own the plan and take product questions to the
 user. The consultation does not authorize implementation or replace user agreement, acceptance
-checks or Cursor reviews. Reuse a completed consultation on resume; consult again only after a
+checks or required PR reviews. Reuse a completed consultation on resume; consult again only after a
 material change.
 
 ## Pre-work Socratic checkpoint
@@ -239,8 +239,8 @@ For ticket implementation, PR revisions/shepherding, E2E generation, project pla
 and sanity checks, read `reference/code-quality.md` before planning or evaluating code. Apply its
 bar during design, then review the complete in-scope change before initial publication and each
 code revision. Record material decisions and finding dispositions in the existing plan or review
-report. This local pass complements the post-PR `/check` cycle and both Cursor approvals in
-`reference/review-loop.md`; it does not replace them.
+report. This local pass complements the repository's post-PR gate in `reference/review-loop.md`;
+it does not replace it.
 
 ## Red/green TDD
 
@@ -352,7 +352,7 @@ testing handoff as usual, then continue the work.
   Never treat a timeout as success or claim readiness with a required check pending.
 
 This is a publication gate, not another acceptance/review round or deployment watcher. It does
-not reset Cursor's two-round cap, authorize merging/deployment or start monitoring for read-only
+does not reset the PR review budget, authorize merging/deployment or start monitoring for read-only
 status/review/sanity commands. Explicit user stop/wait limits still apply.
 
 ## Watch open PRs until mergeable
@@ -360,7 +360,7 @@ status/review/sanity commands. Explicit user stop/wait limits still apply.
 Every PR that execute publishes, revises or shepherds stays subscribed to CI and review/approval
 updates until the host reports it explicitly mergeable (on GitHub: open, not draft and
 `mergeStateStatus` `CLEAN`), it is merged or closed, or the user stops monitoring. Reaching
-ready-for-review, Cursor's two-round cap or a reported blocker does not end the subscription.
+ready-for-review, review budget exhaustion or a reported blocker does not end the subscription.
 
 - Use the host's PR watch/subscription or supported completion notifications, never a busy loop
   or sleep polling. Reattach to an existing subscription rather than duplicating it, and
@@ -369,7 +369,7 @@ ready-for-review, Cursor's two-round cap or a reported blocker does not end the 
   within existing authorization: a new head re-enters **Wait for CI after publication**; new
   feedback follows `reference/update-pr.md` triage; anything else is reported.
 - Notifications are information, not authority. They never authorize merging, deployment,
-  another Cursor `/check` past the cap, broader fixes or tracker updates.
+  new review attempts past the applicable cap, broader fixes or tracker updates.
 - Report a material change (new failure, new blocking review, conflicts, became mergeable) in
   one short message; stay silent on noise. Read-only status/review/sanity commands do not start
   a subscription.
@@ -390,7 +390,7 @@ Create draft PRs, keep the author assigned and use the assigned publication mech
 otherwise. Reviewer identities/triggers are repository-local: report a missing optional reviewer
 and proceed, without borrowing another project's configuration, and distinguish a posted trigger,
 a recorded request and a completed review. Never merge. `reference/review-loop.md` grants its exact
-review comments, fixes, pushes, replies and the draft-to-ready transition after its gate passes.
-That transition is automatic, not another permission checkpoint: finish shepherding by marking
-the PR ready for review and verifying its draft flag is false, unless the user explicitly asked
-to keep it draft. Pending or failed gates keep it draft; never merge.
+review comments, fixes, pushes, replies and the conditions for changing the draft flag.
+The draft-to-ready transition is automatic at the point specified by that workflow, unless the
+user explicitly asked to keep it draft. Some integrations require a non-draft PR before starting
+review; GitHub's draft flag is not Execute's review verdict. Never merge.

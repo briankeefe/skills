@@ -37,7 +37,7 @@ returns the stage, PASS/WARNING/FAIL, sourced findings, observed verification an
 reviewer stays read-only. The parent relays the result as-is and does not launch another reviewer
 to get a better verdict on the same head. Repair, publication and tracker writes stay with an already-active
 execution owner under its existing authorization; the assessment resets neither repair history nor
-Cursor's review limit. An unchanged invocation returns the applicable prior verdict and gaps.
+the PR review budget. An unchanged invocation returns the applicable prior verdict and gaps.
 
 Built-in ticket/PR-revision verification and `execute pr review [PR_URL] --sanity` run in the
 working session. The exception is the readiness gate: before marking an executed PR ready, the
@@ -129,9 +129,8 @@ the existing task plan, acceptance record or PR report.
   criterion, finish independent work and report the evidence, attempts, missing prerequisite or
   decision, and the smallest options. PASS comes only from passing evidence, never from lowering
   the baseline, resampling paid output or collecting opinions. This policy neither consumes nor
-  resets Cursor's two-round cap and never substitutes for current-head approvals or publication
-  gates; at that cap, keep the PR draft, hand off unresolved blockers and start no further review
-  cycle.
+  resets the applicable PR review budget and never substitutes for current-head approvals or
+  publication gates; at the cap, hand off unresolved blockers and start no further review cycle.
 
 Standalone `execute sanity check` and `execute pr review [PR_URL] --sanity` end at PASS, WARNING or
 FAIL; that completes the assessment, not the ticket, and does not resume implementation authorized

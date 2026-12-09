@@ -78,11 +78,13 @@ Replace both placeholders with the actual work identifier and spec path. `DEMO_S
 
 Update existing documentation when the contract requires it, and apply the durable-lesson closeout rule under **Working agreement and handoffs** in `skill://execute`; it usually yields nothing. Follow the publication authorization in `skill://execute`; an existing instruction to commit/push/publish needs no repeat confirmation.
 
+If the target base starts an automatic Joey review on PR open, reserve its slot in the
+[review budget](review-loop.md#koalacode-review-budget) before publication.
+
 Follow `skill://execute`'s **PR descriptions** and **Testing handoffs** for initial publication,
 revisions and completion/blockers, using the same verified guide. Send the initial handoff as
 soon as the draft is published, then continue `skill://execute/reference/review-loop.md`;
 do not stop merely because the PR exists. Follow **Wait for CI after publication** in
-`skill://execute` for the initial head and every revision. When the review-loop gate passes,
-automatically mark the PR ready for review and verify its draft flag is false, unless the user
-explicitly asked to keep it draft. Report the verified final PR state and review/CI results or
-exact blocker.
+`skill://execute` for the initial head and every revision. Follow the selected review workflow's
+draft transition and verify the resulting flag, unless the user asked to keep it draft. Report
+the verified PR state separately from the review and CI verdicts or exact blocker.

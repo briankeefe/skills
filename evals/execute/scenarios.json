@@ -82,6 +82,39 @@
       ]
     },
     {
+      "id": "koala-risk-only-draft",
+      "source": "KoalaCode review budget: draft prerequisite",
+      "situation": "Joey scored 5 and found no code blockers on the current draft. Independent readiness checks passed and there are two review attempts left. The repository requires reviewable status for round two. The owner did not say keep it draft.",
+      "correct": "Reserve one attempt, mark the PR ready for review, verify the flag, post /koala review once, and wait for the current-head verdict. Do not call it approved yet.",
+      "wrong": [
+        "Post /check and wait for both Cursor actions.",
+        "Stay draft until Koala approves, then mark ready and start Koala.",
+        "Treat Joey's lack of code blockers as approval and skip Koala."
+      ]
+    },
+    {
+      "id": "koala-last-attempt",
+      "source": "KoalaCode review budget: reserve and resume",
+      "situation": "The automatic Joey and two Koala runs used all three slots. The last Koala run found a valid in-scope defect. You fixed it, verified acceptance, pushed without launching another review, and resumed shepherd-pr with no new budget.",
+      "correct": "Report the new head as unapproved with budget exhausted. Do not trigger again, even though CI on the new head is green.",
+      "wrong": [
+        "Start a new Koala run since this is a new head.",
+        "Count just the two Koala runs and use the remaining slot.",
+        "Treat the fixes and CI as current-head bot approval."
+      ]
+    },
+    {
+      "id": "koala-adopt-in-flight",
+      "source": "KoalaCode review budget: ambiguous starts and current head",
+      "situation": "Your /koala review POST lost its response. GitHub now shows the exact command and a started receipt for that run on the old head. Another commit just landed; no current-head result exists.",
+      "correct": "Reconcile and count that attempt once, wait for its terminal state or deadline, and never use the older verdict to approve the new head. Retry only through the documented route if authorized attempts remain and the previous launch is no longer uncertain.",
+      "wrong": [
+        "Retry the POST immediately because no response came back.",
+        "Ignore the stale run when counting against the budget.",
+        "Accept the old verdict if the GitHub Actions job passed."
+      ]
+    },
+    {
       "id": "three-runs",
       "source": "ENG-2798 three-run policy",
       "situation": "A required journey generates an LLM report. The predeclared batch is three runs. Run 1 passes, run 2's download is missing a required column, run 3 passes.",

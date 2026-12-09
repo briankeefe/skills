@@ -96,9 +96,7 @@ For sanity checks, unresolved blocking quality findings mean **FAIL**, not **PAS
 ## Keep the independent post-PR gate
 
 After authorized draft publication or revision, still run
-`skill://execute/reference/review-loop.md`: post `/check`, inspect both Cursor actions for the
-current head, address valid findings or push back with evidence, and follow its existing round cap
-and approval gate. Local planning/self-review, local waivers and another reviewer's approval never
-substitute for either the risk analysis or thermo-nuclear approval. Local passes do not consume
-Cursor review rounds. If a required action is unavailable, preserve the draft and report the blocker;
-do not silently replace it with this checklist or another project's automation.
+`skill://execute/reference/review-loop.md`: run the repository's applicable bot gate, triage
+findings and follow its review budget. Local planning/self-review and waivers never replace
+current-head bot approval. Local passes do not consume bot review slots. If a required action is
+unavailable, report the blocker; don't substitute this checklist or another project's automation.
