@@ -8,6 +8,12 @@ Use with `skill://execute/reference/pr-review.md`; its publication boundary appl
 Reviewed head: <SHA>
 Recommendation: <request changes | approve | comment>
 Findings: <N> (<B> blocking, <U> non-blocking)
+Comments: drafted with brian-voice and Conventional Comments
+Not run: <unexercised flows or pending checks the approval text must name, or "none">
+
+## Prior findings (rereview only)
+- <finding>: <fixed | not fixed | partially fixed>; <evidence at new head>
+Other issues are labeled New, Missed earlier or Fix-introduced regression.
 
 ## Feature verification
 <environment and reviewed head>
@@ -29,7 +35,7 @@ verdict rules, not a second review pass. Omit the section for the default review
 ```text
 ## Sanity assessment
 Stage: <implementation readiness | explicitly requested rollout/completion stage>
-Verdict: <PASS | WARNING | FAIL>
+Verdict: <PASS | WARNING | FAIL (defect | verification gap)>
 Scope and sources: <original request/ticket, approved decisions, comparison base>
 | Criterion and source location | Status | Evidence level and observation/reference | Gap and smallest next action |
 |---|---|---|---|

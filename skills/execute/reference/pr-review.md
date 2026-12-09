@@ -29,6 +29,10 @@ Do not invent criteria or give sanity PASS; finish independent review work and r
 for the blocked assessment. Missing access likewise stays an explicit criterion-local gap, not proof
 of a product defect.
 
+Lead the report and chat summary with the review recommendation, then the sanity verdict. Tag a
+sanity FAIL as `defect` or `verification gap`; a verification gap alone does not change the
+review recommendation under **Approval bar** below.
+
 This standalone flag invocation completes after the private assessment, including WARNING or FAIL.
 It never starts repairs, posts a review, merges, deploys or updates a tracker. Any separately
 authorized publication still follows the existing approval and current-head checks below.
@@ -37,7 +41,17 @@ authorized publication still follows the existing approval and current-head chec
 
 Derive concrete scenarios from the PR's linked requirements and changed behavior. Run the feature yourself at the reviewed head on its actual surface (UI, API or CLI), using the repository's documented setup and only the services needed. Check the main path and applicable negative, permission, boundary and save/reload cases; verify persisted state where relevant. Existing tests and CI supplement this pass, not replace it. Do not add or change repository tests as part of a read-only review.
 
-Record the environment, commands/actions, expected and observed outcomes for each scenario. When a scenario fails, establish whether the PR introduced it before filing a finding; compare with base in a separate task-owned checkout if needed and safe. If setup or access prevents a scenario, say exactly what was not exercised and why. Never claim approval proves behavior that could not be checked; withhold approval when a material requirement remains unverified.
+Record the environment, commands/actions, expected and observed outcomes for each scenario. When a scenario fails, establish whether the PR introduced it before filing a finding; compare with base in a separate task-owned checkout if needed and safe. If setup or access prevents a scenario, say exactly what was not exercised and why. Never claim approval proves behavior that could not be checked.
+
+## Approval bar
+
+Recommend `APPROVE` when no blocking finding remains at the current head. Unexercised live flows, A/C without independent evidence and pending CI are notes in the approval text, not holds. Hold only when:
+
+- a security or data-loss blocker's fix was never exercised (source reading alone does not count);
+- a required check failed (not merely pending); or
+- the author or PR body declares required work incomplete.
+
+The approval text must say what was not run. Approval covers the review, not full A/C sign-off.
 
 ## Review and challenge
 
@@ -53,9 +67,19 @@ For each finding, verify the triggering case, consequence, exact `path:line` and
 
 ## Present
 
-Use the template for the private review report, not as the published review body. Write GitHub comments in Brian's voice: conversational, direct, and short. Put the specific problem and consequence in the inline comment; keep the main review body to a few sentences stating the merge decision and pointing to those comments. Avoid evidence dumps, test logs, caveat lists, and retrospective commentary about earlier reviews in the published body. Propose at most five inline comments, prioritizing substantive risks; if more real findings remain, disclose them briefly in the review body rather than hiding risks.
+Use the template for the private review report, not as the published review body. Draft every GitHub comment and review body with `skill://brian-voice` and the template's Conventional Comments labels, and say so in one line of the report. Put the specific problem and consequence in the inline comment; keep the main review body to a few sentences stating the merge decision and pointing to those comments. Avoid evidence dumps, test logs, caveat lists, and retrospective commentary about earlier reviews in the published body. Post every blocking finding inline; propose at most five non-blocking inline comments, prioritizing substantive risks, and disclose any further real findings briefly in the review body rather than hiding them.
 
-Present the exact comments/body and proposed event (`COMMENT`, `REQUEST_CHANGES`, `APPROVE`, or host equivalent). Obtain approval before posting unless the user's current request already authorizes that review publication. For follow-up pushes, compare the latest head with the reviewed head and recheck each affected concern before changing its blocking status; a rebase or passing CI alone does not resolve feedback. If asked to inspect without posting, do not post, edit, or dismiss comments.
+Present the exact comments/body and proposed event (`COMMENT`, `REQUEST_CHANGES`, `APPROVE`, or host equivalent). Obtain approval before posting unless the user's current request already authorizes that review publication. If asked to inspect without posting, do not post, edit, or dismiss comments.
+
+## Rereview
+
+When the author pushes after a review, pin the new head and judge every prior finding first: `fixed`, `not fixed` or `partially fixed`, rechecked with the same evidence level that raised it. A rebase, resolved thread or passing CI alone does not resolve feedback. Then report other issues in three labeled groups:
+
+- **New:** introduced by commits since the reviewed head; normal severity rules apply.
+- **Missed earlier:** already present at the reviewed head; non-blocking unless reproduced on a realistic path.
+- **Fix-introduced regression:** a prior fix broke something; blocking when verified.
+
+If every blocker is fixed and nothing new blocks, recommend approval under **Approval bar** with draft approval text.
 
 ## Publish only what was approved
 
