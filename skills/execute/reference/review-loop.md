@@ -188,10 +188,13 @@ before triggering. Do not run the reviewer prompt locally or impersonate its Git
    watcher; for comment-only results use one bounded read-only background observer at the
    repository's normal interval (30 seconds for Joey). Allow up to 30 minutes from admission by
    default, or the agreed limit; reconnecting does not reset the deadline. Watch CI alongside it.
-   Re-read head, base and review state before acting; a head or base change invalidates stale
-   verdicts, not their cost. For Koala,
-   verify the terminal receipt links the relevant Joey and started run and matches the
-   current review comparison. An older Joey can seed round two only when the repository
+   Re-read the head, base and review state before acting. A head or base change invalidates
+   stale verdicts, not their cost. A missing comment doesn't prove the run never started.
+   Immediately before retrying or replacing a PR, refresh the head, comments, reviews and
+   run status. Handle any late verdict for the current comparison. If the launch is still
+   uncertain, count it against the cap and don't retry or replace the PR.
+   For Koala, verify the terminal receipt links the relevant Joey and started run and matches
+   the current review comparison. An older Joey can seed round two only when the repository
    explicitly allows that ancestor receipt; it cannot approve the new head. Once Koala owns
    automated approval, use its current-head result after each published fix.
 6. **Pass or stop.** Require the applicable bot's terminal approval and current, active

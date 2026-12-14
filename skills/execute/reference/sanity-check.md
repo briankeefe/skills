@@ -257,7 +257,9 @@ Report unavailable runtime access or missing behavioral evidence as criterion-lo
 
 ## 4. Give the verdict
 
-Lead with **PASS**, **WARNING** or **FAIL**, then only material findings:
+Lead with the stage and **PASS**, **WARNING** or **FAIL**. If a check depended on a simulation
+or another environment, name what's still unverified before reporting what worked and where.
+Include only material findings.
 
 - **PASS:** every requirement for the stated stage has evidence, relevant checks passed, and no
   blocking correctness, structural quality or scope issue was found. A demonstrated repair can PASS
