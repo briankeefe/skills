@@ -66,5 +66,7 @@ handoff; a standalone status question does not start application tests, setup or
 Do not merge, push, retry, dispatch, deploy, change tracker state or create a watcher/schedule.
 “Yet?” requests one fresh check, not indefinite monitoring. If the user explicitly requests a
 wait or notification, reuse the bounded execution-specific waiter or authorized scheduling tools,
-carry the repository/environment/requested SHA and provenance rules into that task, and stop
-once its requested condition or failure boundary is reached.
+carry the repository/environment/requested SHA and provenance rules into that task, and stop at
+the first of: the condition is met, an execution fails or is superseded, it can't be read
+(expired credentials included), or the waiter times out. Report once. Watching for a replacement
+run needs a new request.

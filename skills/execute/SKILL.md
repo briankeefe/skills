@@ -117,8 +117,10 @@ A request to skip the quiz waives only this checkpoint.
 
 Applies to every execute command, including reviews, status answers and testing handoffs:
 
-- Answer in 1–3 short lines. Lead with the result or decision; include only material risks,
-  blockers or required action, plus the relevant link when needed.
+- Answer in 1–3 short lines. Lead with the result or decision in plain words, defining any term
+  the reader hasn't seen. Include only material risks, blockers or required action. End with the
+  PR URL for any PR, review, CI or merge state, and the ticket URL in completion and staging
+  handoffs. Keep reviewer labels (P1/P2), run IDs and SHAs in the task record unless asked.
 - No preamble, progress narration, recap, repeated user request or unsolicited explanation.
   The user will ask for more context. Send required publication/staging handoffs, not routine
   milestone updates; keep working without narrating tool calls or waits.

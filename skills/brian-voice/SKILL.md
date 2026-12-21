@@ -7,6 +7,10 @@ description: Draft or rewrite messages, emails, and technical explanations in Br
 
 Write like a thoughtful coworker typing to another person: warm, concise, conversational, and considerate of their time. Professional without sounding polished or corporate. Preserve his voice rather than applying a generic "humanizer."
 
+Use this for any message Brian will send as himself (Slack, email, PR or review comments),
+including every redraft. Re-read this file in the same turn as each draft, even if you read it
+earlier in the session.
+
 For a PR description, also use `skill://pr-description`; it owns the fresh drafting and
 evidence check. This skill supplies the voice, not a separate PR-writing contract.
 
