@@ -43,7 +43,7 @@ Reference paths resolve as `skill://execute/reference/<doc>`.
 "Has this commit landed on staging?" routes to `staging-check.md`: `release-check` proves branch
 reachability, while `staging-check` correlates the change with actual deployment provenance.
 
-Standalone `execute sanity check` runs in one fresh reviewer session; see **Fresh reviewer for
+Standalone `execute sanity check` runs in one fresh Sonnet 5.6 reviewer session; see **Fresh reviewer for
 standalone checks** in `reference/sanity-check.md`. Built-in acceptance verification and
 `pr review --sanity` stay in the working session, except for the one fresh assessment required
 before marking an executed PR ready.

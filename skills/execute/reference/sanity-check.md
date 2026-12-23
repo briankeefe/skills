@@ -12,6 +12,12 @@ self-contained brief (no fork, resume or reuse of the implementing session). If 
 unavailable, report that blocker instead of checking in the current conversation. Isolation covers
 conversation only; files, credentials, runtime targets and safety rules are unchanged.
 
+The reviewer runs on Claude Sonnet 5.6 (`amazon-bedrock/us.anthropic.claude-sonnet-5-6`), standalone
+and at the readiness gate. Set or confirm that model in the delegation instead of assuming it
+inherits the right one (T3: `delegate_task` `target.model`; omp: the `task` agent's configured
+model). If Sonnet 5.6 is unavailable, report that blocker; do not substitute another model or check
+in the current conversation.
+
 The parent resolves the target and hands over sources, not a verdict:
 
 - the original request/ticket and requirement sources, approved decisions and scope changes;
