@@ -51,7 +51,8 @@ before editing, including an unchanged consumer and the likeliest boundary (no
 binding/pending/terminal; allowed/denied; transport failure). Reuse must keep callers' contracts,
 including visibility and read-only access; check normal, abort and fast completion, and automatic
 activity versus user actions. Verify them together. If one repair breaks another branch, revisit
-the shared state decision rather than stacking exceptions.
+the shared state decision rather than stacking exceptions. This is targeted preservation, not an
+exhaustive matrix, broader scope or an additional review.
 
 A change taking a file from ≤1000 to over 1000 lines needs a cohesive split or a compelling reason.
 Large files aren't exempt, but size alone authorizes no rewrite. Split by responsibility. For

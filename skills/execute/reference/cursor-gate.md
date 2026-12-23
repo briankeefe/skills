@@ -18,8 +18,8 @@ the gate doesn't hold, leave the PR draft and hand over unresolved blockers.
    overwriting their work.
 5. Triage (**Triage and respond** in `review-loop.md`). After fixes, if fewer than two rounds are done, `/check` the new head; never
    re-review an unchanged head for a better verdict. An action that fails without a review: fix an
-   in-scope cause, else retrigger once; repeated failure or the same unsupported finding recurring
-   is a blocker (keep draft, report links).
+   in-scope cause, else retrigger once; repeated failure, missing authentication, an unavailable
+   action or the same unsupported finding recurring is a blocker (keep draft, report links).
 
 Gate passes when, for the current head and latest cycle, the risk analysis action explicitly
 approves, the thermo-nuclear review approves or states no blocking changes, no newer

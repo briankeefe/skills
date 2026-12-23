@@ -26,7 +26,7 @@ The parent hands over sources, not a verdict:
 
 Leave out the implementer's conclusions, proposed verdict, reassurance and why-it-works narrative.
 Where records mix facts and conclusions, pass the facts and keep approved decisions, known
-failures and required cases. Pass approved revisions and reasons as claims to verify. The reviewer reads sources and change
+failures and required cases; a reviewer handed a hypothesis tends to confirm it. Pass approved revisions and reasons as claims to verify. The reviewer reads sources and change
 itself, checks evidence applicability, stays read-only and returns stage, verdict, sourced
 findings, observed verification and gaps. The parent relays it as-is and never launches another
 reviewer for a better verdict on the same head. An unchanged invocation returns the prior verdict.
@@ -37,7 +37,8 @@ the **readiness gate**: before marking an executed PR ready, run this fresh asse
 final head. **Independent verdicts stand:** an independent FAIL or BLOCKED holds for that head, and
 the implementer's recheck or explanation can't overturn it. After an evidence-backed repair, a
 fresh assessment of the new head (affected cases plus the original finding) replaces it. Label
-self-verification as such.
+self-verification as such; only a fresh-session verdict is independent. Your own checks are
+self-graded and built around the change, so they never replace the readiness gate.
 
 ## Acceptance gate for publishing and revisions
 
@@ -116,7 +117,9 @@ Keep this in the task plan, acceptance record or PR report.
   fixtures/data, runtime/role and model/prompt/context still match. Retry a transient
   infrastructure failure once, keeping the interrupted attempt; a completed behavioral failure is
   never infrastructure. Don't regenerate paid output or relaunch reviewers to get green. Safety
-  preflight and evidence integrity still apply.
+  preflight and evidence integrity still apply, and stale receipts stay unverified. Exercise missing
+  feasible deterministic cases once; after a relevant change or new evidence, reassess only affected
+  cases.
 - **Three independent runs for nondeterministic acceptance.** Each required affected journey with
   nondeterministic behavior needs three end-to-end runs at the same implementation, runtime, model
   and prompt state. Predeclare inputs, action sequence, expectations and configuration. Start each
@@ -172,7 +175,8 @@ baseline's stage only with owner approval. A blocked row passes only on evidence
   are not runtime proof; neither is a checklist or reviewer opinion.
 - Re-check every approved revision that weakens a sourced expectation, especially the ticket's own
   example: verify its premise against real data. If data contradicts it or the result is still
-  wrong by the ticket's intent, report a material finding and the decision needed.
+  wrong by the ticket's intent, report a material finding and the decision needed: an approval records
+  what was decided, not that it is correct.
 - Check happy paths, boundaries, failures, preserved behavior, security and authorization, state ownership, data
   integrity and performance-sensitive paths.
 - Judge against repository patterns, not universal style; separate defects from suggestions. Flag
@@ -189,7 +193,7 @@ with documented commands and report the outcome.
 
 Sanity checks changed behavior against requirements; CI is a separate gate. Run broad suites,
 builds, lint/typecheck sweeps or CI reruns only when the request, a sourced requirement or a repo
-instruction mandates it (name it); a CI job's existence isn't a mandate. Report CI status and
+instruction mandates it (name it and why targeted evidence can't satisfy it); a CI job's existence isn't a mandate. Report CI status and
 known unrelated or flaky failures (with evidence) separately, without rerunning them. Required CI
 still gates readiness. A demonstrated regression or missing behavioral evidence blocks sanity even
 if a fragile suite found it.

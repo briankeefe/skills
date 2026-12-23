@@ -23,7 +23,8 @@ Chat (per **Messaging default**): result/environment and PR link; guide link wit
 material gap or decision. The guide/task record holds revision binding, exercised journey and
 preserved control, result and evidence level (self-verified or independent), oracle changes,
 changed journeys, tenant/role, prepared records, numbered journeys and backend-only limits. Use
-only real URLs and confirmed deployments (a build isn't a deployment). Keep source tests,
+only real URLs and confirmed deployments (a build isn't a deployment; an unreachable runtime isn't
+ready). Test counts alone don't establish behavior, and a handoff adds no deployment authority. Keep source tests,
 simulations, saved results and live generation distinct. Walkthroughs share the acceptance pass
 (**Walk the testing guide** in `reference/sanity-check.md`).
 
