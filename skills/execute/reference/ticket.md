@@ -4,6 +4,7 @@
 
 ## Establish context and plan
 
+0. Apply the **Assignment gate** in `skill://execute`: confirm the ticket is assigned to the current user before anything else. If not, stop without doing any work.
 1. Read the ticket description, acceptance criteria, relevant comments, attachments and dependencies through the configured provider. Locate the affected behavior and existing repository patterns.
    Trace each named example's available history through the relevant grouping, identity,
    ordering and selection rules before proposing the fix. Use existing evidence or bounded,

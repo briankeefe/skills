@@ -378,6 +378,14 @@ ready-for-review, review budget exhaustion or a reported blocker does not end th
 
 ## Scope and authorization
 
+**Assignment gate.** `execute <ticket>` starts only if the ticket is assigned to the current user
+in the tracker. Read the live assignee first, before planning, consultation, setup, worktrees or
+edits. If it is unassigned or assigned to someone else, stop with one line naming the assignee and
+do no work. Do not assign it yourself; assigning is a tracker write and needs the user's explicit
+authorization for that ticket. Read-only commands (`pr review`, `sanity check`, `pr summary`,
+`next task`, status answers) are exempt. If the tracker can't be read, report that and stop rather
+than assuming assignment.
+
 `execute <ticket>` authorizes implementation once the **Pre-work Socratic checkpoint** closes.
 After that, proceed without further approval rounds; ask again only for unresolved requirements,
 material changes to the agreement, or sensitive actions not yet authorized.
