@@ -28,6 +28,7 @@ Restart OMP or reload skills after installing or updating. Edit files in this ch
 - **provision-account:** Create and invite tenant-scoped accounts using project runbooks; verify identity membership and application roles without exposing temporary passwords.
 - **brian-voice:** Brian's writing style.
 - **pr-description:** Fresh, stateless PR drafting from the current diff and observed verification. First-person reviewer notes, compact testing and preserved material risks, without internal process logs. Includes synthetic trial examples, a claim/audience check and saved-body readback; applies to create, revisions and readiness, not a CLI/CI enforcement gate.
+- **pr-screenshots:** Captures comparable Before and After images for visual PRs, stores reviewed synthetic PNGs in private S3, and verifies seven-day CloudFront links display inline in GitHub.
 - **brew-clear:** Clear Brew articles and diagrams; uses `brian-voice` and the content repository's `AUTHORING.md`.
 - **brew-update:** `/skill:brew-update <page or change>` edits and previews locally before committing and pushing to the owning personal repos. Meaningful shared Brew changes also require an app PR; ordinary page edits do not. Hosted publication remains explicit and separate.
 - **brew-test:** Concise local UI testing walkthroughs, not acceptance inventories. Handoff requires a measured 900-word maximum (unless the user approves another budget), a repetition review and a private map covering every sourced criterion. Actions and visual checks render separately; shared checkboxes save personal progress, not acceptance evidence. Coverage/budget conflicts block delivery instead of silently expanding the guide or dropping cases. No reader-facing code or environment setup. Runs at full `execute` handoffs, after published revisions, or on request; verifies written journeys on the real app.
@@ -45,9 +46,9 @@ They carry one worked example through before and after, then explain the enginee
 Size follows understanding rather than a word target; remove repetition before essential context.
 The existing local Brew handoff and single agreement checkpoint remain unchanged.
 
-Before settling an execute plan, consult Fable through T3 when available, then try vanilla
-Claude Code with its own authentication and an explicit Fable model. If neither can provide
-Fable, plan with the normal model and record the availability limits. This read-only advice
+Before settling an execute plan, consult Opus 5.5 through T3 when available, then try vanilla
+Claude Code (Bedrock-configured, `--model opus`). If neither can provide
+Opus 5.5, plan with the normal model and record the availability limits. This read-only advice
 doesn't replace approach agreement, acceptance verification or required PR reviews.
 
 The optional feature-video workflow in `execute` requires a separately installed `playwright-demo-kit` checkout with its recording-lock wrapper; it is not bundled here. `ponytail`, when installed separately, supplements the review workflow's minimum-complexity guidance.

@@ -27,6 +27,52 @@ this reference supplies provider-specific reads and the existing execution waite
    authorize a push, workflow dispatch, release, secret change or production mutation. Present any
    proposed action and its target/risk for explicit approval before acting.
 
+## Worktree cleanup
+
+"Clean up old worktrees" means remove them, not report on them. Run the scripts; don't
+re-derive the rules by hand.
+
+```bash
+S=~/.omp/agent/skills/execute/scripts; T=$(mktemp -d)   # other runtimes: scripts/ beside SKILL.md
+python3 $S/worktree_scan.py /Users/brian/code $T/live.json   # read-only; prints counts
+python3 $S/worktree_remove.py $T/live.json ~/.worktree-salvage/$(date +%F)
+```
+
+The scan finds every repo under the root and classifies each linked worktree:
+
+- `RECENT`: HEAD committed in the last 7 days. Leave it.
+- `HOLD`: a hard blocker or local-only work (see below).
+- `REMOVE`: nothing local except regenerable or duplicate files.
+- `PRUNE`: registered, but the directory is gone.
+
+The removal script skips only hard blockers: ENG-2743 paths, `git worktree lock`, or a live
+process whose cwd is inside the worktree (checked again at removal time). It saves everything
+else, then runs `git worktree remove --force`, then `git worktree prune`. Saved copies go to
+`~/.worktree-salvage/<date>/<name>/`:
+
+- `uncommitted.patch`: `git diff HEAD --binary` of tracked changes.
+- `files.tgz` + `files.txt`: untracked or ignored files that aren't byte-identical to the
+  main checkout. Regenerable dirs (node_modules, dist, .venv and so on) are skipped.
+- `meta.json`: path, repo, branch, head.
+- `refs/salvage/<name>` in the repo: a detached HEAD that no other ref contains.
+
+Branches are never deleted. Unmerged branch commits don't block removal, because the branch
+keeps them. Removing about 110 checkouts takes 10+ minutes (mostly node_modules deletion), so
+run it in the background. Report removed, pruned and skipped counts, with reasons and the
+salvage directory.
+
+Restore: `git -C <repo> worktree add <path> <branch or refs/salvage/name>`, then
+`git apply uncommitted.patch`, then `tar -xzf files.tgz -C <path>`.
+
+Mistakes to avoid (from 2026-11-24, when only 8 of 152 were removed):
+
+- Plain `git worktree remove` refuses any checkout with an untracked file. Save first, then
+  use `--force`.
+- Old copies of other checkouts under `.claude/worktrees/` (dirs with their own `.git`) are not
+  unique work. The scan skips them.
+- Don't lump unchecked worktrees in with blocked ones, and don't treat unmerged branches,
+  missing closeouts or old file mtimes as blockers.
+
 ## AWS CodePipeline: one execution, one revision
 
 Use only when the project's deployment provider is CodePipeline. Resolve the profile, region,

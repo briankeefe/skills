@@ -17,7 +17,7 @@
    and reported failures; lack of a matching data example does not waive them.
 3. Resolve the assigned repository/worktree and intended PR base from available context under
    `skill://execute`'s **Discover once, reuse**; do not ask for facts already supplied there.
-   Consult Fable first under **Consult Fable before planning** in `skill://execute`, falling back
+   Consult Opus 5.5 first under **Consult Opus 5.5 before planning** in `skill://execute`, falling back
    from T3 to vanilla Claude Code to the normal model only as that contract specifies.
 4. Prepare a proportionate proposed plan covering affected files, every acceptance criterion,
    risks and verification. Complete `skill://execute`'s **Pre-work Socratic checkpoint** with
@@ -33,6 +33,8 @@
 
 ## Implement, verify and review
 
+- Start `skill://pr-screenshots` before changing a visual surface so the base state can be
+  captured with the same setup as the proposed state.
 - Follow the red/green TDD contract in `skill://execute`: capture the failing behavior before
   production edits, make the minimum fix, then prove the same check passes.
 - Retain execution ownership through acceptance under **Bounded assessment and closeout** in

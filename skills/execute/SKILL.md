@@ -37,6 +37,7 @@ does not post a review.
 | `execute staging-check <ticket/PR/sha>` | `reference/staging-check.md` | Check whether a change has deployed to staging |
 | `execute local-repro <ticket/PR>` | `reference/local-repro.md` | Bring up the relevant local stack and verify |
 | `execute ops [question]` | `reference/ops-facts.md` | Consult project-local operational guidance |
+| `execute clean worktrees` | `reference/ops-facts.md` § Worktree cleanup | Save local work, then remove stale worktrees |
 
 Reference paths resolve as `skill://execute/reference/<doc>`.
 
@@ -56,30 +57,34 @@ implementation owns its work through acceptance. The verification sections below
 evidence pass per relevant state rather than each adding its own round of checks, and none of
 them grants data, spend, publication or tracker-write authority beyond what the user gave.
 
-## Consult Fable before planning
+## Consult Opus 5.5 before planning
 
+Only Opus 5.5, Sonnet 5.5 and DeepSeek V4.1 Flash are approved, plus Sonnet 5.6 for the sanity
+check reviewer, and all Anthropic models run through Bedrock (AWS profile `kubera`). Direct
+Anthropic and OpenAI accounts stay signed out.
 Before settling a substantive plan, gather minimal read-only context and get one read-only
-planning consultation from Fable:
+planning consultation from Opus 5.5:
 
-1. **T3 first.** If T3 tools are available, find Fable in `orchestrator_capabilities` and use
-   `delegate_task` with the exact advertised provider/model. Follow the returned waiting contract
-   and read the completed result before finalizing the plan.
-2. **Vanilla Claude Code fallback.** If T3 or its Fable model is unavailable or the consultation
-   fails on access/model availability, use the installed `claude` CLI with its own authentication
-   and an explicit Fable model (not an OMP provider/proxy or an Opus substitute). When the CLI
-   supports these options, run it as a background job in the assigned worktree:
+1. **T3 first.** If T3 tools are available, use `delegate_task` with the `omp` provider and the
+   advertised Bedrock Opus 5.5 model from `orchestrator_capabilities`. Follow the returned
+   waiting contract and read the completed result before finalizing the plan.
+2. **Vanilla Claude Code fallback.** If T3 or that model is unavailable or the consultation
+   fails on access/model availability, use the installed `claude` CLI, which is configured for
+   Bedrock in `~/.claude/settings.json` (`--model opus` resolves to Opus 5.5). It needs a live
+   `aws sso login --profile kubera` session. When the CLI supports these options, run it as a
+   background job in the assigned worktree:
 
    ```sh
    env -u ANTHROPIC_OAUTH_TOKEN -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
-     claude --model fable --print --permission-mode plan --output-format json "<planning brief>"
+     claude --model opus --print --permission-mode plan --output-format json "<planning brief>"
    ```
 
    Model access is proven only by a consultation that succeeds without substitution. Wait for that
    process to exit and read its full output and exit status. Leave out `--bare`, permission bypass,
    `--resume`, `--continue`, credential extraction and any second session to retrieve the result.
-3. **Normal model last.** If neither route provides Fable, note the concrete failures in the plan
-   and plan with the current model. Keep going without retrying, switching the session's model
-   or asking the user for access.
+3. **Normal model last.** If neither route provides Opus 5.5, note the concrete failures in the
+   plan and plan with the current model. Keep going without retrying, switching the session's
+   model or asking the user for access.
 
 Brief the consultant with the request, requirements/invariants, inspected code flow, repo/worktree
 and base, applicable instructions, unrelated changes to preserve, and evidence constraints. Ask for
@@ -97,7 +102,7 @@ before, after and architecture. This is a discussion that builds understanding, 
 "is this ok?" rounds. Read-only commands skip it.
 
 Until it closes, limit work to the read-only discovery needed to ground it (request, ticket,
-relevant code, existing evidence, the Fable consultation) plus creating and locally previewing the
+relevant code, existing evidence, the Opus consultation) plus creating and locally previewing the
 explanation page. Answer repository facts yourself rather than asking the user.
 
 Always explain on a local Brew page written per `reference/explain-approach.md`: context, a
@@ -302,6 +307,9 @@ catches environment differences, not skipped pre-PR checks.
 Write every new or updated PR body with `skill://pr-description`, as a fresh draft from the current
 diff and verified results. It owns the writing contract, claim check and saved-body readback for
 initial publication, revisions and readiness.
+
+For user-visible changes, use `skill://pr-screenshots` before editing to plan and capture the
+base state, then publish verified inline Before and After screenshots with the authorized PR.
 
 ## Testing handoffs
 

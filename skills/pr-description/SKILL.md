@@ -9,6 +9,9 @@ Write a note to the reviewer, not a report of the agent's work. Read `skill://br
 and `reference/examples.md`. This skill drafts text; it grants no permission to publish,
 change PR state, run a release or modify a tracker.
 
+For visual changes, use `skill://pr-screenshots` for capture and inline delivery.
+Use image placeholders in the stateless draft, then insert the signed image Markdown locally.
+
 ## Build the source packet
 
 Before drafting, inspect the current base-to-head diff, required repository template,
