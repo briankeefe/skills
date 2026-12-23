@@ -59,7 +59,7 @@ If the tool deadline expires, inspect fresh head/run state and resume observatio
 be running normally. Reattach to a live watcher or use a supported background wait/completion
 notification instead of repeatedly exhausting the same foreground deadline. Do not duplicate
 watchers or rerun CI jobs to resume waiting. Apply **Wait for CI after publication** in
-`skill://execute` for persistent observation failures, repairs and final readiness.
+`skill://execute/reference/review-loop.md` for persistent observation failures, repairs and final readiness.
 
 ## Linear CLI 2.6.0
 

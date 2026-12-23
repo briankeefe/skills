@@ -1,102 +1,96 @@
-# Thermo-Nuclear Quality Standard
+# Code Quality Standard
 
-Apply this standard during planning, implementation, pre-publication self-review and PR review.
-Adapted from Cursor's [Thermo-Nuclear Code Quality Review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md).
-This is the local quality bar, not a replacement for the post-PR Cursor review.
+Applies while planning, implementing, self-reviewing and reviewing PRs, including E2E generation
+and project planning. Adapted from Cursor's
+[Thermo-Nuclear Code Quality Review](https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/thermo-nuclear-code-quality-review/SKILL.md).
+It complements, never replaces, the post-PR gate in `reference/review-loop.md`.
+
+## Red/green TDD
+
+Behavior changes use red/green, since a test that never failed proves nothing:
+
+1. **Red:** before editing production code, add the smallest behavior test or throwaway check and
+   watch it fail for the intended reason. Encode a reported failure directly; don't reproduce it
+   manually just to confirm it.
+2. **Green:** make the minimum change and rerun that exact check until it passes.
+3. **Refactor** and rerun.
+
+Keep the test only if it meets the repo's test-value bar; otherwise remove it and report the smoke
+check and its limits. Docs, metadata and mechanical changes are exempt; refactors use a
+characterization check passing before and after.
+
+## Evidence before edge-case escalation
+
+Before raising a speculative edge case, adding defensive code or making it a required case:
+
+- Check requirements, reported incidents, code/tests and existing evidence. A user-reported failure
+  is already evidence.
+- If occurrence is uncertain, look for a real example with a narrow authorized read-only query
+  (bounded by environment, tenant, dates, predicates, rows; counts and minimal fields). This grants no new data access. No broad
+  production scans, mutations, fixtures or paid calls for hypotheticals.
+- Found: report a sanitized example, count with search scope, and impact.
+- Not found: record **not observed in the searched scope** and, absent a sourced requirement or
+  concrete correctness/security/data-integrity concern, skip it. Missing access or an incomplete
+  search is **unverified**, not absent: name the limit and ask only what an in-scope decision needs.
+- Explicit requirements and concrete correctness/security/data evidence stay actionable without a
+  production occurrence; an empty search never dismisses a reported bug.
+
+Keep patient/customer data and credentials out of chat, PRs and docs.
 
 ## Plan before adding complexity
 
-Trace the changed behavior through its callers, state/data ownership, contracts and canonical
-helpers before choosing the implementation. For each meaningful change, ask whether a different
-framing could delete whole branches, modes, wrappers or layers rather than merely rearrange them.
-Choose the simplest complete design grounded in the existing architecture; do not invent a
-second convention or an abstraction just to satisfy a reviewer.
+Trace callers, state/data ownership, contracts and canonical helpers first. Ask whether a different
+framing deletes branches, modes, wrappers or layers. Briefly record in the task plan:
 
-In the existing task plan, briefly record:
-
-- the canonical owner/helper to reuse and which callers or contracts must change;
-- the simpler framing considered, the complexity it removes, or why the direct change is best;
+- the canonical owner/helper to reuse and callers/contracts that change;
+- the simpler framing considered, or why the direct change is best;
 - material branching, type/boundary, file-growth and partial-update risks, with verification.
 
-For a shared gate, service or state transition, name the affected consumers and relevant interacting
-states in that same record before editing. Include an unchanged consumer and the boundary most
-likely to regress: for example, no binding/pending/terminal with allowed/denied access and transport
-failure. Reuse must preserve the caller's contracts, including visibility and read-only access,
-not merely the reused service's happy path. Check handoffs at normal completion, abort and fast
-completion where affected; distinguish automatic activity from user actions in loading/disabled state.
-Verify these coupled behaviors together under the existing acceptance pass. If one repair breaks
-another branch, revisit the shared state decision before stacking exceptions. This is targeted
-preservation, not an exhaustive matrix, broader scope or an additional review.
+For a shared gate, service or state transition, name affected consumers and interacting states
+before editing, including an unchanged consumer and the likeliest boundary (no
+binding/pending/terminal; allowed/denied; transport failure). Reuse must keep callers' contracts,
+including visibility and read-only access; check normal, abort and fast completion, and automatic
+activity versus user actions. Verify them together. If one repair breaks another branch, revisit
+the shared state decision rather than stacking exceptions.
 
-Inspect current sizes of affected files. A change taking a file from at most 1000 lines to over
-1000 lines needs a cohesive decomposition plan or a compelling structural reason to retain it.
-Already-large files are not exempt from scrutiny, but their size alone does not authorize an
-unrelated rewrite. Split by responsibility, not arbitrary line counts or pass-through modules.
-For project-level planning, record only evidenced ownership/dependency risks; leave speculative
-implementation design to the task that can inspect the actual flow.
+A change taking a file from ≤1000 to over 1000 lines needs a cohesive split or a compelling reason.
+Large files aren't exempt, but size alone authorizes no rewrite. Split by responsibility. For
+project planning record only evidenced risks.
 
-## Implement against the same bar
+## The bar
 
-1. **Delete complexity.** Look for a behavior-preserving "code judo" move that removes concepts,
-   conditionals, duplicate state or indirection. Moving the same complexity into more files is
-   not a simplification. Do not accept a demonstrably worse design merely because it works.
-2. **Prevent spaghetti growth.** Challenge ad-hoc feature checks, nullable modes, one-off booleans,
-   scattered special cases and repeated condition chains in busy or unrelated flows. Prefer a
-   simpler state model or canonical owner; extract a focused helper only when it earns its keep.
-   A necessary, local guard is not automatically a design defect.
-3. **Keep files cohesive.** Treat crossing 1000 lines as a presumptive blocker. Decompose first
-   unless a compelling structural justification shows the retained file remains cohesive and
-   legible. Review added responsibilities and coupling even when no threshold is crossed.
-4. **Use direct, boring code.** Reject magical generic handling that hides a simple data shape,
-   identity wrappers, thin pass-through helpers and speculative factories, policies or frameworks.
-   Reuse existing utilities, the standard library or platform features before writing another layer.
-5. **Make contracts explicit.** Challenge unnecessary optionality, `any`, `unknown`, casts and ad-hoc
-   object shapes that obscure a real invariant. Validate genuinely unknown input at its trust
-   boundary; do not remove legitimate uncertainty or hide invalid state behind silent fallbacks.
-   Prefer the existing shared typed contract and migrate its affected callers cleanly.
-6. **Respect canonical ownership.** Keep business/feature logic in the layer that owns the concept.
-   Do not leak implementation details through APIs or scatter feature logic into general-purpose
-   paths. Reuse canonical helpers instead of near-duplicates; remove obsolete cutover paths.
-7. **Simplify orchestration without changing semantics.** Challenge unnecessary serial work when
-   operations are truly independent; check ordering, shared state and error semantics before
-   parallelizing. For related writes, prefer the existing transaction/atomic operation so failure
-   cannot leave half-applied state. Do not mistake parallel writes for atomic writes or introduce
-   infrastructure for a hypothetical risk.
+1. **Delete complexity:** prefer the behavior-preserving move that removes concepts, conditionals,
+   duplicate state or indirection; moving it to more files isn't simpler.
+2. **No spaghetti growth:** challenge ad-hoc feature checks, nullable modes, one-off booleans,
+   scattered special cases and repeated condition chains. A local necessary guard is fine.
+3. **Cohesive files:** crossing 1000 lines is a presumptive blocker.
+4. **Direct, boring code:** no magical generic handling, identity wrappers, pass-through helpers or
+   speculative factories/frameworks. Reuse utilities, stdlib and platform.
+5. **Explicit contracts:** challenge needless optionality, `any`, `unknown`, casts and ad-hoc
+   shapes. Validate unknown input at the trust boundary; no silent fallbacks hiding invalid state.
+   Use the shared typed contract and migrate callers.
+6. **Canonical ownership:** logic lives in the layer that owns the concept; no leaked internals or
+   near-duplicate helpers; delete obsolete paths.
+7. **Simple orchestration:** challenge needless serial work when truly independent, after checking
+   ordering and error semantics. Related writes use the existing transaction; parallel isn't
+   atomic.
 
-Structural changes must preserve required behavior, permissions, failure handling and persistence.
-Follow the shared red/green or characterization-check contract, then re-exercise affected acceptance
-criteria after restructuring. Ambition means a simpler implementation, not a broader ticket.
-Material scope/risk changes still require the user's decision; unrelated pre-existing debt stays
-separate and does not become a blocker merely because it is nearby.
+Preserve behavior, permissions, failure handling and persistence, and re-exercise affected criteria
+after restructuring. Ambition means simpler, not a broader ticket; material scope changes need the
+user; nearby pre-existing debt isn't a blocker.
 
 ## Review the complete change before publication
 
-Before the initial draft PR and before publishing each code revision, review the complete in-scope
-base-to-head change, not only the latest fix. Check callers and surrounding code against all seven
-standards above. Reuse current context/evidence; reopen only missing or changed portions. A green
-build, passing tests or successful demo does not excuse a structural regression.
+Before the draft PR and each revision push, review the whole base-to-head change, not only the
+latest fix, against the seven points. Green builds and demos don't excuse structural regressions.
+Prioritize: structural regressions, dramatic simplifications, spaghetti, boundaries/ownership, file
+growth, modularity, legibility. Record finding, location, consequence, simpler remedy and
+disposition (`fixed`, `justified`, `unresolved`), with calibrated confidence and static versus
+exercised verification. No invented findings or cosmetic floods.
 
-Prioritize substantive findings: structural regressions; obvious dramatic simplifications;
-spaghetti growth; boundary/type/ownership problems; file growth; modularity; then legibility.
-Keep a short quality record in the existing plan or review report: finding, exact location,
-consequence, concrete simpler remedy and disposition (`fixed`, `justified`, or `unresolved`).
-Record a structural waiver with its reason and supporting evidence, not just "works" or "too much
-work". State calibrated confidence; distinguish static reasoning from exercised verification.
-Do not invent findings to fill a checklist or flood the review with cosmetic nits.
-
-Treat demonstrated structural regressions, an obvious behavior-preserving simplification that
-would delete substantial incidental complexity, unjustified threshold crossings, tangled special
-cases, unnecessary indirection/cast-heavy contracts, ownership leaks and canonical-helper
-duplication as presumptive blockers. Fix them or substantiate why the simpler design does not
-preserve the requirements before publishing or approving. A speculative alternative, personal
-style preference or unrelated rewrite is not sufficient evidence to block. No approval merely
-because behavior appears correct. Read-only reviews report remedies; they do not authorize edits.
-For sanity checks, unresolved blocking quality findings mean **FAIL**, not **PASS**.
-
-## Keep the independent post-PR gate
-
-After authorized draft publication or revision, still run
-`skill://execute/reference/review-loop.md`: run the repository's applicable bot gate, triage
-findings and follow its review budget. Local planning/self-review and waivers never replace
-current-head bot approval. Local passes do not consume bot review slots. If a required action is
-unavailable, report the blocker; don't substitute this checklist or another project's automation.
+Demonstrated structural regressions, an obvious simplification deleting substantial complexity,
+unjustified threshold crossings, tangled special cases, cast-heavy contracts, ownership leaks and
+helper duplication are presumptive blockers: fix or substantiate before publishing or approving
+(for sanity checks they mean **FAIL**). Speculation, style preference or unrelated rewrites don't
+block. Working behavior alone never earns approval of a demonstrably worse design. Read-only
+reviews report remedies; they don't edit.

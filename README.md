@@ -46,10 +46,11 @@ They carry one worked example through before and after, then explain the enginee
 Size follows understanding rather than a word target; remove repetition before essential context.
 The existing local Brew handoff and single agreement checkpoint remain unchanged.
 
-Before settling an execute plan, consult Opus 5.5 through T3 when available, then try vanilla
-Claude Code (Bedrock-configured, `--model opus`). If neither can provide
-Opus 5.5, plan with the normal model and record the availability limits. This read-only advice
-doesn't replace approach agreement, acceptance verification or required PR reviews.
+Before settling an execute plan, consult the planning model named in
+`~/.omp/agent/execute-local.md` through T3, then vanilla Claude Code, else plan with the current
+model. That optional file also holds reviewer models, repository review runbooks and demo tooling,
+so they stay out of the shared skill. The advice doesn't replace agreement, verification or PR
+reviews.
 
 The optional feature-video workflow in `execute` requires a separately installed `playwright-demo-kit` checkout with its recording-lock wrapper; it is not bundled here. `ponytail`, when installed separately, supplements the review workflow's minimum-complexity guidance.
 

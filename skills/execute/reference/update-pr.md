@@ -26,7 +26,7 @@ Read the actual current code, callers and relevant tests for each concern. Recor
 - **DECLINE:** not applicable or intentionally unchanged, with a concise reason. Do not silently discard disagreements.
 
 For speculative edge-case findings, apply **Evidence before edge-case escalation** in
-`skill://execute` before escalating to the owner, adding defensive code or expanding required
+`skill://execute/reference/code-quality.md` before escalating to the owner, adding defensive code or expanding required
 cases. This does not defer triage of reported failures or concrete correctness/safety evidence.
 
 Before acting, compare the finding with approved behavior decisions in the existing task plan,
@@ -72,12 +72,8 @@ Draft a short reply for every triaged item, including declined items. Explain ob
 
 ## Recheck acceptance after revisions
 
-Before treating feedback as addressed or publishing revised code or a fix reply, reconcile every
-ticket acceptance criterion against the current head. Personally re-exercise each criterion the
-revision could affect on the actual running surface, including named negative and stateful cases;
-carry forward other criteria only when their prior manual evidence still applies unchanged. Record
-observed outcomes and environment, not just passing tests or reviewer approval. If a criterion
-fails or lacks feasible evidence, continue authorized repairs/checks under the closeout contract.
+Before treating feedback as addressed or publishing revised code or a fix reply, apply the
+**Acceptance gate for publishing and revisions** in `skill://execute/reference/sanity-check.md`.
 If genuinely blocked, leave the PR draft, report the exact blocker and don't claim readiness.
 
 ## Publish within authorization
@@ -93,18 +89,9 @@ When publication is authorized:
 3. Do not automatically resolve threads. Do so only if explicitly authorized, supported by the host and justified by the approved disposition.
 4. Use repository-local reviewer conventions from `skill://execute`. Thread resolution and reviewer triggers require authorization; neither is implied by replying.
 
-After each published revision, refresh the whole description against the current diff and evidence
-using `skill://execute`'s **PR descriptions** rules, not just the testing section. Immediately send
-its revision handoff under **Testing handoffs** and **Messaging default** in `skill://execute`.
-Keep changed behavior, affected testing steps with expected results and connected regression
-checks in the linked guide. Do this before continuing the review loop; user testing does not
-replace the revision acceptance gate.
-
-After a code push, follow **Wait for CI after publication** in `skill://execute` even when no
-review cycle applies or its budget is exhausted. The immediate handoff is not completion.
-
-After an authorized revision, resume the applicable `skill://execute/reference/review-loop.md`
-route (Cursor for drafts; KoalaCode for drafts or reviewable PRs). Preserve the recorded review
-budget on resume. At exhaustion, an evidence-backed stop, or when no review cycle applies,
-report the PR URL, fixes actually published, replies actually posted, verification and remaining items.
-Keep posted review requests, running checks and completed reviews distinct.
+After each published revision, and before any further review, follow
+`skill://execute/reference/review-loop.md`: refresh the whole description, send the testing
+handoff, wait for CI and resume the applicable review gate within its recorded budget. At
+exhaustion, an evidence-backed stop, or when no review gate applies, report the PR URL, fixes
+actually published, replies actually posted, verification and remaining items. Keep posted review
+requests, running checks and completed reviews distinct.

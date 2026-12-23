@@ -20,8 +20,8 @@ this reference supplies provider-specific reads and the existing execution waite
 4. Inspect read-only deployment status with the configured provider tooling after checking its
    installed capabilities. Correlate the successful deployment's artifact/commit with the actual
    environment; a green build alone is not proof of rollout or current live state.
-   During an active ticket workflow, confirmed staging arrival triggers `skill://execute`'s
-   staging acceptance gate and testing handoff. Standalone status questions report deployment
+   During an active ticket workflow, confirmed staging arrival triggers the staging
+   acceptance recheck (`sanity-check.md`) and testing handoff (`review-loop.md`). Standalone status questions report deployment
    evidence without starting application acceptance checks or setup.
 5. Answer with source paths and observed artifact/commit/status. An operations question does not
    authorize a push, workflow dispatch, release, secret change or production mutation. Present any
@@ -34,7 +34,7 @@ re-derive the rules by hand.
 
 ```bash
 S=~/.omp/agent/skills/execute/scripts; T=$(mktemp -d)   # other runtimes: scripts/ beside SKILL.md
-python3 $S/worktree_scan.py /Users/brian/code $T/live.json   # read-only; prints counts
+python3 $S/worktree_scan.py <code root> $T/live.json   # root from local settings; unset: ask   # read-only; prints counts
 python3 $S/worktree_remove.py $T/live.json ~/.worktree-salvage/$(date +%F)
 ```
 

@@ -20,6 +20,8 @@ for recommendations alone is not publication authorization. Honor explicit local
 3. Apply the requested change locally in the canonical owner. Update affected dispatch entries,
    references and README usage together. Change dotfiles only when its owned behavior must change.
    Preserve existing scope, authorization, acceptance and review limits unless explicitly changed.
+   Each rule has one home. A new rule replaces or shrinks an old one (`tests/budget.py`); machine,
+   model and company settings go in `~/.omp/agent/execute-local.md` or its runbooks.
 4. Verify before committing: trace affected routes and instructions for conflicts, check links and
    command syntax, and run the existing relevant checks. For executable changes, exercise the changed
    path with the repository's red/green and runtime requirements. Documentation-only changes need
